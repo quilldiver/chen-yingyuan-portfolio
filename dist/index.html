@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10171d">
+  <meta name="description" content="陈英元的个人设计网站。涵盖设计系统、UI 与交互设计、数字孪生、可视化和 AI 辅助设计。">
+  <title>陈英元 · 设计作品集</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+  <script defer src="./site.js"></script>
+  <script type="module" src="./scene.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="frame nav" aria-label="主导航">
+      <a class="brand" href="#intro" data-reveal><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>陈英元</a>
+      <div class="nav-links" data-reveal>
+        <a href="#intro" aria-current="location">首页</a>
+        <a href="#work">作品</a>
+        <a href="#contact">个人信息</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="screen hero" id="intro" aria-labelledby="hero-title">
+      <div class="scene" id="stage" data-ready="false">
+        <img class="scene-poster" src="./assets/reference.webp" alt="具有青蓝发光边界的工业园区三维场景" fetchpriority="high">
+        <div id="viewport" aria-hidden="true"></div>
+      </div>
+      <div class="hero-layout frame">
+        <div class="hero-intro">
+          <div class="identity">
+            <p class="eyebrow" data-reveal>设计作品集</p>
+            <h1 id="hero-title" data-reveal>陈英元</h1>
+            <ul class="disciplines" aria-label="设计方向" data-reveal>
+              <li>Design System</li><li>UI / 交互设计</li><li>3D 数字孪生</li><li>可视化设计</li><li>AI</li>
+            </ul>
+          </div>
+          <div class="bio">
+            <p data-reveal>2016 年从文化传媒领域的视觉与 UI 设计起步，此后深耕<em>物联网、工业互联网方向的 B 端产品与可视化设计</em>，涵盖 SaaS 平台、ERP、信息安全与物联网，也曾担任 UI 设计组长和设计合伙人。</p>
+            <p data-reveal>核心能力是设计系统的建设与落地。多次主导设计规范与组件库从 0 到 1 搭建，以 <em>Design Token</em> 与前端对齐，保障 Web、App、大屏、展厅多端一致交付。同时覆盖产品设计全链路，包括界面与交互、3D 建模与数字沙盘、动画渲染、数据可视化大屏、UI 动效与演示视频。</p>
+            <p data-reveal>习惯先理解业务场景，从<em>原型理解、信息架构推演到标注交付与上线还原核对</em>。将 AI 用于素材生成与风格探索，也用 AI Coding 与提示词工程快速产出可交互原型，验证方案。</p>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <div class="matrix">
+            <h2 data-reveal>能力矩阵</h2>
+            <div class="matrix-grid">
+              <article data-reveal><h3>设计系统与组件库</h3><p>从 0 到 1 搭建设计规范与组件库，以 Design Token 对齐前端，支持 Web、App、大屏与展厅。</p></article>
+              <article data-reveal><h3>UI / 交互设计</h3><p>设计 Web 管理端、移动 App、小程序与工业大屏，梳理信息架构和操作路径。</p></article>
+              <article data-reveal><h3>设计推导与交付落地</h3><p>从原型理解、信息架构推演到高保真输出、标注交付与上线还原核对。</p></article>
+              <article data-reveal><h3>AI 辅助设计</h3><p>将素材生成与风格探索融入交付流程，用 AI Coding 和提示词工程验证交互原型。</p></article>
+              <article data-reveal><h3>3D 数字孪生与可视化大屏</h3><p>制作数字沙盘、工厂与设备动画，设计大屏图表和信息层级，与开发协作实现 UI 动效。</p></article>
+            </div>
+          </div>
+          <a href="#work" class="next" data-reveal>查看作品 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen works" id="work" aria-labelledby="works-title">
+      <div class="frame works-layout">
+        <header class="works-heading"><h2 id="works-title" data-reveal>作品集</h2></header>
+        <div class="folder-grid">
+          <button class="folder-button" type="button" data-folder="web" aria-haspopup="dialog">
+            <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="sheet sheet-back"></span><span class="sheet sheet-front web-art"><i></i><i></i><i></i><i></i></span><span class="folder-face"></span></span>
+            <span class="folder-label" data-reveal>Web和APP <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="folder-button" type="button" data-folder="dashboard" aria-haspopup="dialog">
+            <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="sheet sheet-back"></span><span class="sheet sheet-front chart-art"><i></i><i></i><i></i><i></i><i></i></span><span class="folder-face"></span></span>
+            <span class="folder-label" data-reveal>大屏设计 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="folder-button" type="button" data-folder="industrial" aria-haspopup="dialog">
+            <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="sheet sheet-back"></span><span class="sheet sheet-front process-art"><i></i><i></i><i></i></span><span class="folder-face"></span></span>
+            <span class="folder-label" data-reveal>工控软件 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="folder-button" type="button" data-folder="scene" aria-haspopup="dialog">
+            <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="sheet sheet-back"></span><span class="sheet sheet-front scene-art"></span><span class="folder-face"></span></span>
+            <span class="folder-label" data-reveal>3D场景 <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <a href="#contact" class="next" data-reveal>个人信息 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="screen contact" id="contact" aria-labelledby="contact-title">
+      <div class="frame contact-layout">
+        <header class="contact-heading"><h2 id="contact-title" data-reveal>个人信息</h2></header>
+        <dl class="contact-grid">
+          <div data-reveal><dt>毕业院校</dt><dd>南开大学滨海学院 <span class="years">2012–2016</span></dd></div>
+          <div data-reveal><dt>电话</dt><dd><a href="tel:18501059573">18501059573 <span aria-hidden="true">↗</span></a></dd></div>
+          <div data-reveal><dt>邮箱</dt><dd><a href="mailto:xpcyyxp1993@live.com">xpcyyxp1993@live.com <span aria-hidden="true">↗</span></a></dd></div>
+          <div data-reveal><dt>学位 / 专业</dt><dd>本科学士学位 / 艺术系数字雕塑专业</dd></div>
+          <div data-reveal><dt>现居</dt><dd>浙江杭州</dd></div>
+        </dl>
+        <a href="#intro" class="next" data-reveal>返回顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+  <dialog class="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-body">
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="关闭">×</button></form>
+      <h2 id="project-title"></h2>
+      <p id="project-description"></p>
+      <figure id="project-scene" hidden>
+        <img src="./assets/reference.webp" alt="工业园区的三维渲染预览">
+        <figcaption><a href="#intro">查看首页实时场景 <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </div>
+  </dialog>
+</body>
+</html>
