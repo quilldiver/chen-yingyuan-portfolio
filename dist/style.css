@@ -333,7 +333,19 @@ h1 { font-size: clamp(74px, 8vw, 182px); line-height: 1.05; letter-spacing: -.06
 .loader-status { margin: 0; padding: 0; list-style: none; }
 .loader-status li { display: flex; justify-content: space-between; gap: 24px; max-width: 340px; color: var(--muted); margin-block: 8px; }
 .loader-status li[data-state="loading"] { color: var(--white); }
-.loader-status li span { font-size: .85em; }
+.loader-status li span { font-size: .85em; min-width: calc(3em + 3ch); }
+.loader-status li[data-state="loading"] > span::after {
+  content: '.'; display: inline-block; width: 3ch;
+  animation: loader-dots 1.2s step-end infinite;
+}
+@keyframes loader-dots {
+  0%, 100% { content: '.'; }
+  33.333% { content: '..'; }
+  66.667% { content: '...'; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-status li[data-state="loading"] > span::after { animation: none; content: '...'; }
+}
 .loader-status li[data-state="ready"] span, .loader-status li[data-state="fallback"] span { color: var(--accent); }
 .loader-percent { color: var(--accent); font-size: clamp(36px, 5vw, 76px); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .loader-message { justify-self: end; max-width: 300px; text-align: right; color: var(--white); }

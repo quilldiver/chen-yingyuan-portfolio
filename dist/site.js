@@ -330,8 +330,8 @@ async function revealWebsite() {
 
   // Resources still load in parallel; present their completion in reading order.
   const steps = [
-    ['page', documentReady],
     ['fonts', fontsReady],
+    ['page', documentReady],
     ['images', imagesReady],
     ['scene', window.portfolioSceneReady],
     ['interface', Promise.resolve()],
