@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
@@ -17,6 +18,8 @@ function showReferenceFallback(error) {
   console.warn('Using the campus render as the background.', error);
   sceneFailed = true;
   stage.dataset.ready = 'false';
+  stage.dataset.fallback = 'true';
+  window.resolvePortfolioScene(false);
 }
 
 function worldShader(material, key, apply) {
@@ -524,7 +527,11 @@ async function loadViewer() {
   const camera = new THREE.PerspectiveCamera(25, 1, 12, 5300);
   const referenceHalfWidth = Math.tan(THREE.MathUtils.degToRad(metadata.fovX / 2));
   camera.position.fromArray(metadata.eye);
-  camera.lookAt(new THREE.Vector3().fromArray(metadata.target));
+  const orbit = new OrbitControls(camera);
+  orbit.target.fromArray(metadata.target);
+  orbit.autoRotateSpeed = .5; // One revolution every 120 seconds.
+  orbit.update();
+  orbit.autoRotate = true;
 
   const renderTarget = new THREE.WebGLRenderTarget(1, 1, {
     type: THREE.HalfFloatType,
@@ -536,20 +543,27 @@ async function loadViewer() {
   composer.addPass(new OutputPass());
   let scheduled = false;
   let visible = true;
+  let previousFrame;
 
   function draw() {
-    if (scheduled || !visible || document.hidden || sceneFailed) return;
+    if (scheduled || (!visible && stage.dataset.ready === 'true') || document.hidden || sceneFailed) return;
     scheduled = true;
     requestAnimationFrame(timestamp => {
       scheduled = false;
-      if (!visible || document.hidden || sceneFailed) return;
+      if ((!visible && stage.dataset.ready === 'true') || document.hidden || sceneFailed) return;
       if (!motion.matches) {
+        const delta = Math.min((timestamp - (previousFrame ?? timestamp)) * .001, .1);
+        orbit.update(delta);
         travel.value = (timestamp * .00036) % 1;
         sweep.value = (timestamp * .001 * perimeterSweepsPerSecond) % 1;
         risingTime.value = timestamp * .001;
       }
+      previousFrame = timestamp;
       composer.render();
-      stage.dataset.ready = 'true';
+      if (stage.dataset.ready !== 'true') {
+        stage.dataset.ready = 'true';
+        window.resolvePortfolioScene(true);
+      }
       if (!motion.matches) draw();
     });
   }
@@ -560,8 +574,8 @@ async function loadViewer() {
     const aspect = width / height;
     const halfHeight = Math.max(referenceHalfWidth / metadata.aspect, .33 / aspect);
     camera.fov = THREE.MathUtils.radToDeg(Math.atan(halfHeight) * 2);
-    // Keep the upper part of the view available for the introductory text.
-    camera.setViewOffset(width, height, 0, -height * .08, width, height);
+    // Lift the campus above the cards while keeping space for the introductory text.
+    camera.setViewOffset(width, height, 0, height * .025, width, height);
     renderer.setSize(width, height, false);
     composer.setSize(width, height);
     draw();
