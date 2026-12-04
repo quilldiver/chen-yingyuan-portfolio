@@ -2,7 +2,9 @@
 
 个人设计作品网站，包含三屏首页、分类作品列表和作品详情。页面、图片、动图、视频、字体、Three.js 和 3D 场景素材均保存在仓库内。
 
-当前以私有 GitHub 仓库存档，尚未启用 GitHub Pages，网站未公开发布。
+在线浏览：https://quilldiver.github.io/chen-yingyuan-portfolio/
+
+本仓库公开保存网站源码与全部素材，网站通过 GitHub Pages 发布。
 
 ## 本地预览
 
@@ -27,10 +29,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## GitHub Pages
 
-仓库保留 `.github/workflows/pages.yml` 作为后续发布配置，仅支持手动运行，推送代码不会触发发布。当前未启用 GitHub Pages，工作流保持禁用。将来决定发布时，再配置 Pages 并启用工作流。
+`.github/workflows/pages.yml` 将 `dist/` 中的完整网站与素材发布到 GitHub Pages。推送到 `main` 分支后自动部署，也支持在 Actions 中手动运行。Settings → Pages → Source 使用 GitHub Actions。
 
 全部资源使用相对路径，可直接部署在 GitHub Pages 的项目子目录中。页面无需服务器端程序。
 
 ## 更新内容
 
-修改 `dist/` 中的文件后提交并推送即可更新私有仓库，不会发布网站。作品条目由 `dist/portfolio-data.js` 维护，作品素材放在 `dist/assets/projects/` 对应目录中。
+修改 `dist/` 中的文件后提交并推送到 `main`，即可自动更新在线网站。作品条目由 `dist/portfolio-data.js` 维护，作品素材放在 `dist/assets/projects/` 对应目录中。
