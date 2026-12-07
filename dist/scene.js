@@ -527,7 +527,14 @@ async function loadViewer() {
   const camera = new THREE.PerspectiveCamera(25, 1, 12, 5300);
   const referenceHalfWidth = Math.tan(THREE.MathUtils.degToRad(metadata.fovX / 2));
   camera.position.fromArray(metadata.eye);
-  const orbit = new OrbitControls(camera);
+  const orbit = new OrbitControls(camera, renderer.domElement);
+  orbit.enableZoom = false;
+  orbit.enablePan = false;
+  orbit.rotateSpeed = .45;
+  orbit.minPolarAngle = Math.PI * .12;
+  orbit.maxPolarAngle = Math.PI * .46;
+  // Keep vertical touch scrolling available while mouse drags rotate the campus.
+  renderer.domElement.style.touchAction = 'pan-y';
   orbit.target.fromArray(metadata.target);
   orbit.autoRotateSpeed = .5; // One revolution every 120 seconds.
   orbit.update();
@@ -587,6 +594,7 @@ async function loadViewer() {
   }).observe(stage);
   document.addEventListener('visibilitychange', draw);
   motion.addEventListener('change', draw);
+  orbit.addEventListener('change', draw);
   new ResizeObserver(resize).observe(viewport);
   resize();
 }
